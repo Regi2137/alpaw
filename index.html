@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpaw - Meble Tapicerowane</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body>
+
+    <header class="index">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="Logo Alpaw"> </a>
+            </div>
+            
+            <nav>
+                
+                <ul id="main-menu">
+                    <li class="active"><a href="index.html">START</a></li>
+                    <li><a href="narozniki.html">NAROŻNIKI</a></li>
+                    <li><a href="sofy.html">SOFY</a></li>
+                    <li><a href="lozka.html">ŁÓŻKA</a></li>
+                    <li><a href="opinie.html">OPINIE</a></li>
+                    <li><a href="kontakt.html">KONTAKT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <section class="main-slider">
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      
+      <div class="swiper-slide" style="background-image: url('img/slider1.jpg');">
+        <div class="container slide-content">
+          <h1>Nowoczesne Narożniki</h1>
+          <p>Design, który odmieni Twoje wnętrze.</p>
+          <a href="/narozniki" class="btn-blue">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <div class="swiper-slide" style="background-image: url('img/slider2.jpg');">
+        <div class="container slide-content">
+          <h1>Komfortowe Sofy</h1>
+          <p>Ręcznie wykonane z najlepszych materiałów.</p>
+          <a href="/sofy" class="btn-blue">Zobacz modele</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<section class="section container">
+    <h2 class="section-title">Nasze Meble</h2>
+    
+    <div class="category-grid">
+        
+        <a href="narozniki.html" class="category-item">
+            <div class="category-image">
+                <img src="img/naroznik1.jpg" alt="Narożniki">
+                <div class="category-overlay">
+                    <h3>Narożniki</h3>
+                    <span class="btn-more">Zobacz ofertę</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="sofy.html" class="category-item">
+            <div class="category-image">
+                <img src="img/naroznik2.jpg" alt="Sofy">
+                <div class="category-overlay">
+                    <h3>Sofy</h3>
+                    <span class="btn-more">Zobacz ofertę</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="lozka.html" class="category-item">
+            <div class="category-image">
+                <img src="img/naroznik3.jpg" alt="Łóżka">
+                <div class="category-overlay">
+                    <h3>Łóżka</h3>
+                    <span class="btn-more">Zobacz ofertę</span>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+    <footer class="index">
+         <div id="header-contact">
+                    <a href="tel:694936498">tel. 694 936 498</a>
+                    <span class="point">|</span>
+                    <a href="mailto:biuro@alpaw.pl">biuro@alpaw.pl</a>
+                </div>
+        <div class="container">
+            <div class="info">
+                <span id="copyright">Copyright © ALPAW 2026</span>
+            </div>
+        </div>
+    </footer>
+<script>
+  const swiper = new Swiper(".mySwiper", {
+    loop: true,               // Zapętlenie
+    autoplay: { delay: 5000 }, // Automatyczne przewijanie co 5 sek
+    pagination: { el: ".swiper-pagination", clickable: true },
+    navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+  });
+</script>
+
+</body>
+</html>
