@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpaw - Meble Tapicerowane</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body>
+
+    <header class="index">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="Logo Alpaw"> </a>
+            </div>
+            
+            <nav>
+                
+                <ul id="main-menu">
+                    <li class="active"><a href="index.html">START</a></li>
+                    <li><a href="narozniki.html">NAROŻNIKI</a></li>
+                    <li><a href="sofy.html">SOFY</a></li>
+                    <li><a href="lozka.html">ŁÓŻKA</a></li>
+                    <li><a href="fotele.html">FOTELE</a></li>
+                    <li><a href="kontakt.html">KONTAKT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+<main>
+    <section class="container side-by-side-section">
+        
+        <div class="about-brief half-width">
+            <div class="section-title">
+                <h2>Dane</h2>
+            </div>
+            <div class="about-content">
+                <p><strong>Alpaw Meble Tapicerowane – Pawlik Grzegorz</strong></p>
+                <p>Od 2005 roku na rynku</p>
+                <p>NIP: 551-212-14-13</p>
+                <p>📍 Polska, Małopolska, Zakrzów 334</p>
+                <p><a href="tel:694936498" style="text-decoration: none; color: inherit;">📞 694 936 498</a></p>
+                <p><a href="mailto:biuro@alpaw.pl" style="text-decoration: none; color: inherit;">✉ biuro@alpaw.pl</a></p>
+            </div>
+        </div>
+
+        <div class="about-brief half-width">
+            <div class="section-title">
+                <h2>O Firmie Alpaw</h2>
+            </div>
+            <div class="about-content">
+                <p>
+                    Firma <strong>Alpaw Meble Tapicerowane</strong>, prowadzona przez <strong>Grzegorza Pawlika</strong>, 
+                    rozpoczęła działalność 16 września 2005 roku w Zakrzowie. 
+                </p>
+                <p>
+                    Naszą siłą jest połączenie tradycyjnego rzemiosła z nowoczesnym designem. 
+                    Każdy produkt to wynik pasji i dbałości o Twój komfort.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="features-section container">
+        <div class="feature-card">
+            <div class="feature-icon">🏗️</div>
+            <h3>Polska Produkcja</h3>
+            <p>Produkowane lokalnie w Zakrzowie od ponad 20 lat.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💎</div>
+            <h3>Premium Design</h3>
+            <p>Złoty standard wykończenia i detale tapicerskie.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Gwarancja Jakości</h3>
+            <p>Solidne stelaże i najlepsze materiały obiciowe.</p>
+        </div>
+    </section>
+</main>
+
+
+
+<footer class="main-footer">
+    <div class="container footer-grid">
+        <div class="footer-column">
+            <img src="img/logo.png" alt="Logo Alpaw" class="footer-logo">
+            <p>Producent mebli tapicerowanych z wieloletnim doświadczeniem. Tworzymy z pasją, dbając o każdy detal Twojego wypoczynku.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=100054684343367&locale=pl_PL" target="_blank" class="social-icon fb" title="Facebook">
+                    <span>f</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Oferta</h3>
+            <ul>
+                <li><a href="narozniki.html">Narożniki</a></li>
+                <li><a href="sofy.html">Sofy</a></li>
+                <li><a href="lozka.html">Łóżka</a></li>
+                <li><a href="fotele.html">Fotele</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Kontakt</h3>
+            <ul class="contact-info">
+                <li><a href="tel:694936498">📞 694 936 498</a></li>
+                <li><a href="mailto:biuro@alpaw.pl">✉ biuro@alpaw.pl</a></li>
+                <li>📍 Polska, Małopolska, Zakrzów</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <p>Copyright © ALPAW 2026 | Projekt i wykonanie:<a href="https://www.facebook.com/Adusiekk/"> Adrian</a> </p>
+        </div>
+    </div>
+</footer>
+<script>
+  const swiper = new Swiper(".mySwiper", {
+    loop: true,               // Zapętlenie
+    autoplay: { delay: 5000 }, // Automatyczne przewijanie co 5 sek
+    pagination: { el: ".swiper-pagination", clickable: true },
+    navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+  });
+</script>
+
+</body>
+</html>

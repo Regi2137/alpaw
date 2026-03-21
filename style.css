@@ -1,8 +1,24 @@
 :root {
     --primary-color: #2c3e50;
-    --accent-color: #d4af37; /* Złoty akcent jak w premium meblach */
+    --accent-color: #d4af37;
     --text-light: #ffffff;
     --spacing: 20px;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 body {
@@ -11,50 +27,49 @@ body {
     line-height: 1.6;
     background-image: url(img/bg2.jpg);
     background-size: cover;    
-  background-position: center; 
-  background-repeat: no-repeat;
-   backdrop-filter: blur(10px);
+    background-position: center; 
+    background-repeat: no-repeat;
+    backdrop-filter: blur(10px);
 }
 
 header .container {
-  display: flex;
-  align-items: center;      
-  justify-content: space-between; 
-  height: 100%;             
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 20px;
+    display: flex;
+    align-items: center;      
+    justify-content: space-between; 
+    height: 100%;             
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-
 nav ul {
-  display: flex;           
-  gap: 30px;                 
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-bottom: none;
+    display: flex;           
+    gap: 30px;               
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
 }
 
 nav ul li a {
- 
-  color: #fff;             
-  transition: color 0.3s ease; 
+    color: #fff;             
+    transition: color 0.3s ease, transform 0.2s ease; 
+    display: inline-block;
 }
 
 nav ul li a:hover {
-  color: #00adef !important; 
+    color: #00adef !important; 
+    transform: translateY(-2px);
 }
 
-/* Reset dla mobilnych wersji z Twojego kodu, żeby flex nie psuł widoku na telefonie */
 @media only screen and (max-width: 74.9375em) {
-  header .container {
-    flex-direction: row;     /* Trzyma logo i menu w jednej linii nawet na mniejszych ekranach */
-  }
-  
-  nav ul {
-    display: none;           /* Tutaj zazwyczaj wchodzi menu hamburgerowe */
-  }
+    header .container {
+        flex-direction: row;     
+    }
+    
+    nav ul {
+        display: none;           
+    }
 }
 
 .container {
@@ -62,92 +77,95 @@ nav ul li a:hover {
     margin: 0 auto;
     padding: 0 var(--spacing);
 }
+
 .main-header {
     background: rgba(255, 255, 255, 0.1);
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     position: fixed;
     width: 100%;
     top: 0;
+    z-index: 1000;
+    animation: slideDown 0.5s ease-out;
 }
 
-/* Kontener siatki */
 .category-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
     margin-top: 40px;
     margin-bottom: 4rem; 
+    animation: fadeInUp 0.8s ease-out;
 }
 
-/* Pojedynczy kafel kategorii */
 .category-item {
     text-decoration: none;
     color: #fff;
     overflow: hidden;
     position: relative;
-    border-radius: 4px; /* Delikatne zaokrąglenie */
+    border-radius: 4px; 
 }
 
 .category-image {
     position: relative;
-    height: 400px; /* Stała wysokość dla równego wyglądu */
+    height: 400px; 
     overflow: hidden;
 }
 
 .category-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Zdjęcie wypełnia kafel bez rozciągania */
+    object-fit: cover; 
     transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* Efekt najechania - powiększenie zdjęcia */
 .category-item:hover img {
     transform: scale(1.05);
 }
 
 .main-slider {
-  height: 60vh; /* Wysokość slidera (80% ekranu) */
-  width: 70%;
-  display:flex;
-  justify-self: center;
-  border-radius: 4px;
+    height: 60vh; 
+    width: 70%;
+    display:flex;
+    justify-self: center;
+    border-radius: 4px;
+    animation: fadeInUp 1s ease-out;
 }
 
 .swiper {
-  width: 100%;
-  height: 100%;
+    width: 100%;
+    height: 100%;
 }
 
 .swiper-slide {
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: center; /* Tekst na środku w pionie */
-  justify-content: flex-start; /* Tekst do lewej (zgodnie z Alpaw) */
-  color: #fff;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center; 
+    justify-content: flex-start; 
+    color: #fff;
 }
 
 .slide-content {
-  background: rgba(0, 0, 0, 0.4); /* Lekkie przyciemnienie pod tekstem */
-  padding: 40px;
-  max-width: 600px;
+    background: rgba(0, 0, 0, 0.4); 
+    padding: 40px;
+    max-width: 600px;
 }
 
 .btn-blue {
-  display: inline-block;
-  background: #00adef;
-  color: #fff;
-  padding: 12px 30px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 20px;
-  transition: 0.3s;
+    display: inline-block;
+    background: #00adef;
+    color: #fff;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: all 0.3s ease;
 }
 
 .btn-blue:hover {
-  background: #fff;
-  color: #00adef;
+    background: #fff;
+    color: #00adef;
+    transform: scale(1.03);
 }
 
 .features-section {
@@ -165,7 +183,7 @@ nav ul li a:hover {
     padding: 30px;
     border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: 0.3s;
+    transition: all 0.3s ease;
     color: #fff;
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
@@ -175,6 +193,7 @@ nav ul li a:hover {
 .feature-card:hover {
     border-color: #00adef;
     background: rgb(24, 162, 221);
+    transform: translateY(-8px);
 }
 
 .feature-icon {
@@ -194,6 +213,7 @@ nav ul li a:hover {
     background: rgba(0, 0, 0, 0.2);
     border-radius: 4px;
     text-align: center;
+    animation: fadeInUp 1s ease-out;
 }
 
 .about-content p {
@@ -209,7 +229,7 @@ nav ul li a:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.3); /* Przyciemnienie zdjęcia */
+    background: rgba(0, 0, 0, 0.3); 
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -218,7 +238,7 @@ nav ul li a:hover {
 }
 
 .category-item:hover .category-overlay {
-    background: rgba(0, 173, 239, 0.6); /* Zmiana na Twój błękit #00adef przy hoverze */
+    background: rgba(0, 173, 239, 0.6); 
 }
 
 .category-overlay h3 {
@@ -242,32 +262,29 @@ nav ul li a:hover {
     color: #00adef;
 }
 
-/* Nowoczesny dodatek do Twojego kodu */
 .product {
     transition: all 0.3s ease-in-out;
 }
 
 .product:hover img {
-    border-color: #00adef; /* Niebieska ramka po najechaniu */
+    border-color: #00adef; 
     transform: scale(1.02);
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
 
 .section-title {
-
-background-color: #00adef;
-color: white;
-justify-items: center;
-border-radius: 4px;
-text-align: center;
-font-size: 2rem;        
-  text-transform: uppercase; 
-  letter-spacing: 2px;
-
+    background-color: #00adef;
+    color: white;
+    justify-items: center;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 2rem;        
+    text-transform: uppercase; 
+    letter-spacing: 2px;
 }
 
 .section-title h2 {
-margin: auto;
+    margin: auto;
 }
 
 #main-menu a {
@@ -277,6 +294,7 @@ margin: auto;
     text-decoration: none;    
     color: white;  
 }
+
 .main-footer {
     background-color: #1b1b1b;
     color: #fff;
@@ -327,7 +345,6 @@ margin: auto;
     padding-left: 5px;
 }
 
-/* Ikony Social Media */
 .social-links {
     display: flex;
     gap: 15px;
@@ -354,7 +371,7 @@ margin: auto;
     transform: translateY(-3px);
 }
 
-.social-icon.fb:hover { background: #1877F2; } /* Kolor Facebooka */
+.social-icon.fb:hover { background: #1877F2; } 
 
 .footer-bottom {
     border-top: 1px solid rgba(255,255,255,0.1);
@@ -364,51 +381,56 @@ margin: auto;
     opacity: 0.6;
     text-decoration: none;
 }
+
 .footer-bottom a {
     text-decoration: none;
     color: inherit; 
 }
-
 
 .footer-logo {
     max-width: 150px;
     margin-bottom: 15px;
 }
 
-/*GALERIE*/
-
 .gallery-section {
     margin: 4rem auto;
+    padding-top: 40px;
+    padding-bottom: 40px;
 }
 
 .photo-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 15px;
-    margin-top: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    gap: 15px; 
 }
 
 .gallery-item {
-    height: 250px; /* Możesz zmienić wysokość */
-    overflow: hidden;
-    border-radius: 4px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: block; 
+    height: 250px;
+    overflow: hidden; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    transition: all 0.3s ease; 
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15); 
 }
 
 .gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Zdjęcie wypełni ramkę bez rozciągania */
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
     transition: transform 0.5s ease;
-    cursor: pointer;
+    cursor: zoom-in; 
 }
 
-/* Efekt po najechaniu */
 .gallery-item:hover img {
-    transform: scale(1.1);
+    transform: scale(1.06);
+    filter: brightness(0.9);
 }
 
-/* Dostosowanie dla urządzeń mobilnych */
 @media (max-width: 600px) {
     .photo-gallery {
         grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
@@ -418,75 +440,10 @@ margin: auto;
     }
 }
 
-/* Style dla całej sekcji galerii */
-.gallery-section {
-    padding-top: 40px;
-    padding-bottom: 40px;
-}
-
-/* Styl dla tytułu sekcji (jeśli jeszcze nie masz .section-title) */
-.section-title {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-/* Style dla siatki galerii */
-.photo-gallery {
-    display: grid;
-    /* Tworzy siatkę z automatyczną liczbą kolumn, minimum 250px szerokości każda */
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
-    gap: 15px; /* Odstęp między zdjęciami */
-}
-
-/* Style dla pojedynczego elementu galerii (linku) */
-.gallery-item {
-    display: block; /* Ważne dla linków otaczających obrazy */
-    overflow: hidden; /* Ukrywa wystające części obrazu przy powiększeniu */
-    border-radius: 8px; /* Zaokrąglone rogi */
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Delikatny cień */
-    transition: transform 0.3s ease; /* Płynne przejście efektu hover */
-}
-
-/* Efekt po najechaniu myszką na element galerii */
-.gallery-item:hover {
-    transform: translateY(-5px); /* Delikatne uniesienie */
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15); /* Mocniejszy cień */
-}
-
-/* Style dla samego obrazu wewnątrz elementu galerii */
-.gallery-item img {
-    width: 100%; /* Obraz zajmuje całą szerokość rodzica */
-    height: 100%; /* Obraz zajmuje całą wysokość rodzica */
-    object-fit: cover; /* Ważne: obraz wypełnia obszar, przycinając się, ale nie zniekształcając */
-    cursor: zoom-in; /* Zmienia kursor na lupy przy najechaniu */
-}
-
-/* Styl samej siatki na stronie */
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-    padding: 20px 0;
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 5px;
-    transition: 0.3s;
-    cursor: pointer;
-}
-
-.gallery-item img:hover {
-    filter: brightness(0.8);
-    transform: scale(1.02);
-}
-
 .lightbox {
     top: 10vh !important;
 }
-/* Dostosowanie okna Lightbox, żeby nie było "rozjebane" */
+
 .lb-outerContainer {
     border-radius: 10px !important;
     overflow: hidden;
@@ -501,8 +458,39 @@ margin: auto;
     color: #333 !important;
     font-weight: bold !important;
 }
+
 .lightboxOverlay {
-    position: fixed; /* To gwarantuje, że tło przykryje wszystko niezależnie od przewinięcia */
+    position: fixed; 
     width: 100%;
     height: 100%;
+}
+
+.side-by-side-section {
+    display: flex;
+    gap: 30px; 
+    justify-content: space-between;
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.half-width {
+    flex: 1; 
+    margin-bottom: 0 !important; 
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 992px) {
+    .side-by-side-section {
+        flex-direction: column;
+    }
+    
+    .half-width {
+        width: 100%;
+    }
+}
+
+.about-content a:hover {
+    color: #00adef;
 }
