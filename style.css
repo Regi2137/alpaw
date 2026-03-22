@@ -5,6 +5,10 @@
     --spacing: 20px;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 @keyframes slideDown {
     from { transform: translateY(-100%); }
     to { transform: translateY(0); }
